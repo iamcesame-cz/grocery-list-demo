@@ -1,0 +1,202 @@
+/* Grocery List — design tokens and layout per approved design spec */
+
+:root {
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text: #1C1917;
+  --color-text-muted: #57534E;
+  --color-text-bought: #78716C;
+  --color-border: #E7E5E4;
+  --color-accent: #0F766E;
+  --color-accent-hover: #115E59;
+  --color-focus: #0F766E;
+  --color-danger: #B91C1C;
+  --color-danger-bg-hover: #FEF2F2;
+  --color-row-hover: #F5F5F4;
+  --radius: 6px;
+  --shadow-input-row: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* Add item row */
+.add-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-input-row);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+.btn-accent:hover { background: var(--color-accent-hover); }
+
+.btn-cancel {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+.btn-cancel:hover { background: var(--color-row-hover); }
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Status line + empty state */
+.status,
+.empty {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 16px 0 8px;
+}
+
+/* Item list */
+.item-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  background: var(--color-surface);
+}
+
+.item + .item { border-top: 1px solid var(--color-border); }
+
+.item-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.item-check:disabled { cursor: default; }
+
+.item-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.item-bought .item-text {
+  color: var(--color-text-bought);
+  text-decoration: line-through;
+}
+
+.item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.icon-edit:hover { background: var(--color-row-hover); }
+
+.icon-delete { color: var(--color-danger); }
+.icon-delete:hover { background: var(--color-danger-bg-hover); }
+
+/* Row hover: desktop pointing devices only — actions are always visible anyway */
+@media (hover: hover) and (min-width: 640px) {
+  .item:hover { background: var(--color-row-hover); }
+}
+
+/* Inline edit mode */
+.edit-form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Desktop: centered 560px content column, 32px page padding */
+@media (min-width: 640px) {
+  .container {
+    max-width: 624px; /* 560px content + 32px padding each side */
+    padding: 32px;
+  }
+}
